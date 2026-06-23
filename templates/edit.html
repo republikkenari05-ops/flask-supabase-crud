@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header mb-4">
+    <h2 class="fw-bold mb-1"><i class="bi bi-pencil-square text-warning"></i> Edit Mahasiswa</h2>
+    <p class="text-muted mb-0">Perbarui data mahasiswa</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card custom-card shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('edit', mahasiswa_id=mhs.id) }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-person"></i> Nama Lengkap</label>
+                        <input type="text" name="nama" class="form-control form-control-lg" required
+                               value="{{ mhs.nama }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-hash"></i> NIM</label>
+                        <input type="text" name="nim" class="form-control form-control-lg" required
+                               value="{{ mhs.nim }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-book"></i> Jurusan</label>
+                        <input type="text" name="jurusan" class="form-control form-control-lg" required
+                               value="{{ mhs.jurusan }}">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold"><i class="bi bi-envelope"></i> Email</label>
+                        <input type="email" name="email" class="form-control form-control-lg" required
+                               value="{{ mhs.email }}">
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning flex-grow-1">
+                            <i class="bi bi-check-lg"></i> Update Data
+                        </button>
+                        <a href="{{ url_for('index') }}" class="btn btn-light border">
+                            <i class="bi bi-arrow-left"></i> Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

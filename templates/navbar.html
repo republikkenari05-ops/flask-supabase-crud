@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('index') }}">
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            CRUD Mahasiswa
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link {{ 'active' if title == 'Daftar Mahasiswa' else '' }}" href="{{ url_for('index') }}">
+                        <i class="bi bi-list-ul"></i> Daftar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ 'active' if title == 'Tambah Mahasiswa' else '' }}" href="{{ url_for('create') }}">
+                        <i class="bi bi-plus-circle"></i> Tambah
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
